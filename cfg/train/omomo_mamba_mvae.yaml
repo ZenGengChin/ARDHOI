@@ -1,0 +1,54 @@
+mamba_mvae:
+  name: mamba_mvae_ds20_l33_nskip
+  d_input: &d_input 263
+  downsample: 0.05
+
+  # mamba_config:
+  #  <<: &mamba_config
+  beta_joint: 1.0
+  beta_kl: 0.0001
+
+
+  train:
+    lr: 0.00004
+    batch_size: 32
+    epoch: 2000
+
+mamba_config: &mamba_config
+  d_input: *d_input
+  d_model: 256 
+  n_layers: 33
+  dt_rank: auto
+  d_state: 16
+  expand: 2 # E in paper/comments
+  d_conv: 4
+
+  dt_min: 0.001
+  dt_max: 0.1
+  dt_init: random # "random" or "constant"
+  dt_scale: 1.0
+  dt_init_floor: 1e-4
+  norm_epsilon: 1e-5
+
+  fused_add_norm: False
+
+  rms_norm: False
+  bias: False
+  conv_bias: True
+  inner_layernorms: False # apply layernorms to internal activations
+
+
+  pscan: True # use parallel scan mode or sequential mode when training
+  use_cuda: False # use official CUDA implementation when training (not compatible with (b)float16)
+
+  skip: False
+
+
+data:
+  name: omomo263
+  dim_input: 263
+  max_motion_len: 300
+  rotation_style: quaternion
+  normed: True
+  
+

@@ -1,0 +1,36 @@
+motiontextmatch:
+  name: omomo_motion_text_all
+  dim_pose: 66
+  dim_movement_latent: 512
+  dim_motion_hidden: 1024
+  dim_text_hidden: 512
+  dim_coemb_hidden: 512
+  dim_word: 300
+  is_shape: False
+  movement_encoder_ckpt: ckpt/eval_omomo_joint_me_train/best.ckpt
+
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 0.00001
+    resume: True
+
+movementencoder:
+  name: eval_omomo_joint_me_train
+  dim_pose: 66
+  dim_movement_latent: 512
+  dim_movement_dec_hidden: 512
+  dim_movement_enc_hidden: 512
+  is_shape: False
+
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 0.00001
+    lambda_sparsity: 0.01
+    lambda_smooth: 0.01
+    resume: True
+  
+data:
+  max_motion_len: 248
+  max_ds_len: 62

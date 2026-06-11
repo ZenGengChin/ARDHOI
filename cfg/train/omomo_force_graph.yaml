@@ -1,0 +1,58 @@
+trm_config: &trm_config
+  d_model: 256
+  nhead: 4
+  nlayer: 7
+  d_ffn: 1024
+  nselflayer: 2
+  ncrosslayer: 3
+  dropout: 0.1
+  activation: gelu
+  concat: linear
+
+dygraph_encoder:
+  n_vertex: 24
+  n_edge: 50
+  d_vertex: 6
+  d_edge: 3
+  
+  trm_config: 
+    <<: *trm_config
+  
+
+
+
+
+VAE:
+  name: trmklvael8j77_aug_hml_smpl_tloss
+  keyframe_freq: 0.1
+  keyframe_only: False
+  latent_size: 8
+  d_input: 69
+  beta_kl: 0.0001
+  beta_joint: 0.2
+  beta_root: 1
+  normed: True
+  device: cuda
+  arch: enc_dec
+  TRM:
+    d_model: 256
+    nhead: 4
+    d_ffn: 256
+    enclayer: 7
+    declayer: 7
+    dropout: 0.1
+    batch_first: True
+    activation: gelu
+
+  train:
+    lr: 0.0001
+    epoch: 2000
+    batch_size: 32
+
+
+  
+data:
+  max_motion_len: 300
+  max_kf_len: 25
+  rotation_style: axis_angle
+  name: omomo_aug

@@ -1,0 +1,54 @@
+mamba_vae:
+  use_trm: True
+  name: mamba_vae_behave_ls2_11_11
+  skip: False
+  keep_latent: False
+  dim_input: ${data.dim_input}
+  dim_latent: 512
+  latent_size: 2
+  encoder:
+    nlayer: 11
+  decoder:
+    nlayer: 11
+  lambda_kl: 1e-3
+
+  train:
+    batch_size: 4
+    lr: 1e-4
+    epoch: 2000
+
+
+trm_config:
+  d_model: ${mamba_vae.dim_latent}
+  n_layers: 7
+  nhead: 4
+  dim_feedforward: 1024
+
+
+mamba_config:
+  d_model: ${mamba_vae.dim_latent} 
+  n_layers: 11
+  dt_rank: auto
+  d_state: 16
+  expand_factor: 2 # E in paper/comments
+  d_conv: 4
+
+  dt_min: 0.001
+  dt_max: 0.1
+  dt_init: random # "random" or "constant"
+  dt_scale: 1.0
+  dt_init_floor: 1e-4
+
+  rms_norm_eps: 1e-5
+
+  bias: False
+  conv_bias: True
+  inner_layernorms: False # apply layernorms to internal activations
+
+  pscan: True # use parallel scan mode or sequential mode when training
+  use_cuda: False # use official CUDA implementation when training (not compatible with (b)float16)
+
+data:
+  name: behave
+  dim_input: 263
+  motion_length: 200

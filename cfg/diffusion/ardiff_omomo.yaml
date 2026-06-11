@@ -1,0 +1,129 @@
+VAE:
+  name: hoivae_d_model512_ls_12_omomo_m3_ltrip00001
+  keyframe_freq: 0.1
+  keyframe_only: true
+  clip_size: 12
+  d_input: 75
+  beta_kl: 0.0001
+  beta_joint: 0.1
+  normed: false
+  device: cuda
+  arch: enc_dec
+  margin: 3
+  TRM:
+    d_model: 512
+    nhead: 4
+    d_ffn: 2048
+    enclayer: 7
+    declayer: 7
+    dropout: 0.1
+    batch_first: true
+    activation: gelu
+  train:
+    lr: 0.0001
+    epoch: 4000
+    batch_size: 32
+lambda_hvel: 0.04
+lambda_joint: 0.1
+lambda_ovel: 0.09
+lambda_omotion: 0.01
+lambda_dm: 0.01
+lambda_trip: 0.0001
+ardiff:
+  name: ardhoi_dmodel512_arl27_cs12_dnl4_sample_contrast_divide
+  prediction: sample
+  d_input: 75
+  clip_size: 12
+  nlayer: 27
+  d_model: 512
+  arnet: Mamba
+  denoiser:
+    d_ffn: 4096
+    nlayer: 4
+  denoise_scheduler: DDIM
+  guidance_scale: 3.0
+  empty_ratio: 0.1
+  train:
+    batch_size: 32
+    lr: 0.0001
+    epoch: 3000
+noise_scheduler:
+  num_train_timesteps: 1000
+  num_inference_timesteps: 50
+  beta_start: 0.00085
+  beta_end: 0.012
+  beta_schedule: scaled_linear
+  clip_sample: false
+  set_alpha_to_one: false
+  steps_offset: 1
+  eta: 0.0
+trm_config:
+  d_model: 512
+  nhead: 8
+  d_ffn: 2048
+  dropout: 0.1
+  activation: gelu
+pointnet:
+  d_point: 1024
+  num_class: 40
+text_encoder:
+  path: ./deps/clip-vit-large-patch14
+  d_text: 768
+data:
+  name: omomo
+  max_len: 240
+  max_motion_len: 240
+  max_ds_len: 60
+eval: true
+motiontextmatch:
+  name: omomo_motiontextmatch
+  dim_pose: 75
+  nhead: 4
+  dim_movement_latent: 512
+  dim_motion_hidden: 1024
+  dim_text_hidden: 512
+  dim_coemb_hidden: 512
+  dim_word: 300
+  is_shape: false
+  movement_encoder_ckpt: ckpt/omomo_moementencoder/best.ckpt
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 1.0e-05
+    resume: true
+movementencoder:
+  name: omomo_moementencoder
+  dim_pose: 75
+  dim_movement_latent: 512
+  dim_movement_dec_hidden: 512
+  dim_movement_enc_hidden: 512
+  is_shape: false
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 0.0001
+    lambda_sparsity: 0.01
+    lambda_smooth: 0.01
+    resume: true
+mamba_config:
+  d_input: 512
+  d_model: 512
+  n_layers: 27
+  dt_rank: auto
+  d_state: 16
+  expand: 2
+  d_conv: 4
+  dt_min: 0.001
+  dt_max: 0.1
+  dt_init: random
+  dt_scale: 1.0
+  dt_init_floor: 0.0001
+  norm_epsilon: 1.0e-05
+  fused_add_norm: false
+  rms_norm: false
+  bias: false
+  conv_bias: true
+  inner_layernorms: false
+  pscan: true
+  use_cuda: false
+  skip: false

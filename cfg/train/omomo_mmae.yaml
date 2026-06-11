@@ -1,0 +1,32 @@
+data:
+  name: omomo
+  normed: False
+  rotation_style: axis_angle
+  max_motion_len: &max_motion_len 248
+
+MMAE:
+  name: mmae_omomo_q_l4_norm_ncan_10
+  d_input: 69
+  max_motion_len: *max_motion_len
+  arch: trans_enc
+  TRMDECODER:
+    d_model: 256
+    nhead: 4
+    d_ffn: 1024
+    nlayer: 4
+    dropout: 0.1
+    batch_first: True
+  MASK:
+    method: uniform
+    ratio: 0.90
+
+  train:
+    epoch: 1000
+    lr: 0.0001
+    batch_size: 32
+
+  beta_joint: 1
+
+
+  
+

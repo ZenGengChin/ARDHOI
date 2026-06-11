@@ -1,0 +1,37 @@
+motiontextmatch:
+  name: behave_motiontextmatch
+  dim_pose: 75
+  dim_movement_latent: 512
+  dim_motion_hidden: 1024
+  dim_text_hidden: 512
+  dim_coemb_hidden: 512
+  dim_word: 300
+  is_shape: False
+  movement_encoder_ckpt: ckpt/behave_movementenc/best.ckpt
+  nhead: 4
+
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 0.00005
+    resume: True
+
+movementencoder:
+  name: behave_movementenc
+  dim_pose: 75
+  dim_movement_latent: 512
+  dim_movement_dec_hidden: 512
+  dim_movement_enc_hidden: 512
+  is_shape: False
+
+  train:
+    batch_size: 128
+    epoch: 500
+    lr: 0.00005
+    lambda_sparsity: 0.01
+    lambda_smooth: 0.01
+    resume: True
+  
+data:
+  max_motion_len: 200
+  max_ds_len: 50

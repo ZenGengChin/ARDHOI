@@ -1,0 +1,51 @@
+mamba_mae:
+  name: mamba_mae_omomo_l37_omomo_norm_only_skip
+  d_input: &d_input 69
+  downsample: 0.1
+  # mamba_config:
+  #  <<: &mamba_config
+  beta_joint: 1.0
+  beta_kl: 0.0001
+
+  train:
+    lr: 0.0001
+    batch_size: 32
+    epoch: 2000
+
+mamba_config: &mamba_config
+  d_input: *d_input
+  d_model: 256 
+  n_layers: 37
+  dt_rank: auto
+  d_state: 16
+  expand: 2 # E in paper/comments
+  d_conv: 4
+
+  dt_min: 0.001
+  dt_max: 0.1
+  dt_init: random # "random" or "constant"
+  dt_scale: 1.0
+  dt_init_floor: 1e-4
+  norm_epsilon: 1e-5
+
+  fused_add_norm: False
+
+  rms_norm: False
+  bias: False
+  conv_bias: True
+  inner_layernorms: False # apply layernorms to internal activations
+
+
+  pscan: True # use parallel scan mode or sequential mode when training
+  use_cuda: False # use official CUDA implementation when training (not compatible with (b)float16)
+
+  skip: True
+
+data:
+  name: omomo
+  dim_input: 263
+  max_motion_len: 248
+  rotation_style: axis_angle
+  normed: True
+  
+

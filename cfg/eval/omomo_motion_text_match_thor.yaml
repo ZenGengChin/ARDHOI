@@ -1,0 +1,38 @@
+motiontextmatch:
+  name: eval_omomo_t2m_thor
+  dim_pose: 69
+  nhead: 4
+  nlayer: 8
+  dim_movement_latent: 512
+  dim_motion_hidden: 1024
+  dim_text_hidden: 512
+  dim_coemb_hidden: 512
+  dim_word: 512
+  is_shape: False
+  movement_encoder_ckpt: ckpt/omomo_movenc_noshape/best.ckpt
+
+  train:
+    batch_size: 32
+    epoch: 2000
+    lr: 0.00003
+    resume: True
+
+movementencoder:
+  name: omomo_movenc_noshape
+  dim_pose: 69
+  dim_movement_latent: 512
+  dim_movement_dec_hidden: 512
+  dim_movement_enc_hidden: 512
+  is_shape: False
+
+  train:
+    batch_size: 64
+    epoch: 4000
+    lr: 0.00008
+    lambda_sparsity: 0.01
+    lambda_smooth: 0.01
+    resume: True
+
+data:
+  max_motion_len: 248
+  max_ds_len: 62
