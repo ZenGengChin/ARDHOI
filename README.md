@@ -67,6 +67,10 @@ deps/pointnet/classification/pointnet2_ssg_wo_normals/checkpoints/best_model.pth
 
 Note: `omomo_moementencoder` follows the current config spelling.
 
+4. Download pretrained VAE and ARDHOI place them in ./ckpt/
+
+- [ckpt/](https://drive.google.com/drive/folders/15OAew4ZyLn3OqsLgaEaECKDOMMKXDl6s?usp=sharing)
+
 ## 3. OMOMO Preprocessing
 
 Run preprocessing scripts (from repository root):
