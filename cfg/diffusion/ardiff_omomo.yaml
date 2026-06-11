@@ -30,7 +30,7 @@ lambda_omotion: 0.01
 lambda_dm: 0.01
 lambda_trip: 0.0001
 ardiff:
-  name: ardhoi_dmodel512_arl27_cs12_dnl4_sample_contrast_divide
+  name: ardhoi_omomo
   prediction: sample
   d_input: 75
   clip_size: 12
