@@ -1,5 +1,5 @@
 VAE:
-  name: hoivae_d_model512_ls_12_omomo_m3_ltrip00001
+  name: hoivae_omomo
   keyframe_freq: 0.1
   keyframe_only: true
   clip_size: 12
